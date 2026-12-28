@@ -2,6 +2,16 @@
 
 Detecting fraudulent card transactions with scikit-learn. A Random Forest is compared against a Logistic Regression baseline to see how much the more complex model actually adds.
 
+## Results
+Scores on a held-out test set of 113,726 transactions:
+
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC | PR-AUC |
+|---|---|---|---|---|---|---|
+| Logistic Regression | 0.9650 | 0.9772 | 0.9522 | 0.9645 | 0.9935 | 0.9944 |
+| Random Forest | 0.9855 | 0.9983 | 0.9728 | 0.9853 | 0.9995 | 0.9995 |
+
+The Random Forest missed 1,549 frauds against 2,718 for the baseline, and wrongly flagged 96 genuine transactions against 1,265.
+
 ## What is in the notebook
 - Data checks and a stratified 80/20 train/test split
 - Preprocessing inside pipelines, so test data never influences training
